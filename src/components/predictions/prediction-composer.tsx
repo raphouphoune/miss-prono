@@ -11,6 +11,7 @@ import type { PredictionPageData } from "@/features/predictions/repository";
 import { PredictionShare } from "@/components/predictions/prediction-share";
 import { PhaseRefresh } from "@/components/editions/phase-refresh";
 import { ScoringRulesDialog } from "@/components/predictions/scoring-rules-dialog";
+import { CandidateDetailsDialog } from "@/components/candidates/candidate-details-dialog";
 
 const places = [
   "Miss France",
@@ -53,6 +54,7 @@ export function PredictionComposer({ editionSlug, candidates, prediction }: Pred
   const [savingFavorite, setSavingFavorite] = useState(false);
   const [favoriteMessage, setFavoriteMessage] = useState("");
   const [favoriteError, setFavoriteError] = useState(false);
+  const [infoCandidate, setInfoCandidate] = useState<Candidate | null>(null);
   const canModify = prediction.canSaveDraft && !saving;
 
   const regions = useMemo(
@@ -235,9 +237,9 @@ export function PredictionComposer({ editionSlug, candidates, prediction }: Pred
               const full = selectedIds.length >= 12;
               return (
                 <div key={candidate.id} className="flex items-center gap-3 py-3 first:pt-0 sm:gap-4">
-                  <Image src={candidate.imageSrc} alt="" width={48} height={60} className="h-[60px] w-12 shrink-0 rounded-lg object-cover object-top" />
+                  <button type="button" onClick={() => setInfoCandidate(candidate)} aria-label={`Voir la photo et les informations de ${candidate.name}`} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"><Image src={candidate.imageSrc} alt={`Portrait de ${candidate.name}`} width={56} height={70} draggable={false} className="h-[70px] w-14 rounded-lg object-cover object-top transition hover:brightness-110" /></button>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-ivory">{candidate.name}</p>
+                    <button type="button" onClick={() => setInfoCandidate(candidate)} className="block max-w-full truncate text-left font-medium text-ivory underline decoration-white/20 underline-offset-4 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{candidate.name}</button>
                     <p className="mt-1 truncate text-xs text-white/45">{candidate.region}{candidate.age ? ` · ${candidate.age} ans` : ""}</p>
                   </div>
                   <button type="button" onClick={() => addCandidate(candidate.id)} disabled={!canModify || selected || full} aria-label={selected ? `${candidate.name} est déjà choisie` : `Ajouter ${candidate.name}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-gold/30 px-3 text-xs font-semibold text-gold transition hover:bg-gold/10 disabled:cursor-not-allowed disabled:border-white/10 disabled:text-white/35">
@@ -267,10 +269,10 @@ export function PredictionComposer({ editionSlug, candidates, prediction }: Pred
                   {candidate ? (
                     <div draggable={canModify} onDragStart={(event) => { setDraggedId(candidate.id); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", candidate.id); }} onDragEnd={() => setDraggedId(null)} className={`flex min-h-[72px] items-center gap-2.5 px-3 py-2 sm:gap-3 ${draggedId === candidate.id ? "opacity-40" : ""}`}>
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/25 font-display text-lg text-gold">{index + 1}</span>
-                      <Image src={candidate.imageSrc} alt="" width={42} height={52} className="h-[52px] w-[42px] shrink-0 rounded-md object-cover object-top" />
+                      <button type="button" onClick={() => setInfoCandidate(candidate)} aria-label={`Voir les informations de ${candidate.name}`} className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"><Image src={candidate.imageSrc} alt={`Portrait de ${candidate.name}`} width={48} height={60} draggable={false} className="h-[60px] w-12 rounded-md object-cover object-top" /></button>
                       <div className="min-w-0 flex-1">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">{placeTitle(index)}</p>
-                        <p className="mt-1 truncate text-sm font-medium text-ivory">{candidate.name}</p>
+                        <button type="button" onClick={() => setInfoCandidate(candidate)} className="mt-1 block max-w-full truncate text-left text-sm font-medium text-ivory hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{candidate.name}</button>
                       </div>
                       <div className="flex shrink-0 items-center gap-0.5">
                         <button type="button" disabled={!canModify || index === 0} onClick={() => moveCandidate(candidate.id, index - 1)} aria-label={`Monter ${candidate.name}`} className="grid h-9 w-8 place-items-center rounded-lg text-white/45 transition hover:bg-white/10 hover:text-ivory disabled:opacity-20"><ArrowUp size={15} /></button>
@@ -343,6 +345,8 @@ export function PredictionComposer({ editionSlug, candidates, prediction }: Pred
         <p aria-live="polite" className={`mt-3 min-h-4 text-xs ${favoriteError ? "text-red-200/80" : "text-white/45"}`}>{favoriteMessage || (favoriteSlug !== savedFavoriteSlug ? "Ton choix n’est pas encore enregistré." : prediction.editionStatus === "closed" ? "Le choix enregistré est conservé après la clôture." : "Tu pourras le modifier jusqu’à la clôture des pronostics.")}</p>
         <PredictionShare favorite={favoriteCandidate} ranking={selectedCandidates} beforeDeadline={prediction.editionStatus === "upcoming" || prediction.editionStatus === "open"} />
       </section>
+
+      <CandidateDetailsDialog candidate={infoCandidate} onClose={() => setInfoCandidate(null)} />
 
       <p className="sr-only" aria-live="polite">{announcement}</p>
       <p className="mt-5 text-center text-xs leading-5 text-white/35">Glissez les candidates pour modifier leur ordre, ou utilisez les flèches pour les déplacer. Consultez les <Link href="/candidates" className="text-gold underline underline-offset-4">profils des candidates</Link>.</p>
