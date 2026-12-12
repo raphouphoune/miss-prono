@@ -130,7 +130,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <p className="mt-2 text-sm leading-6 text-muted">La phase est actualisée automatiquement chaque minute selon l’heure de Paris. Aucune action manuelle n’est nécessaire.</p>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <li className="rounded-xl border border-white/[0.07] bg-black/20 p-4"><p className="text-xs uppercase tracking-wider text-gold">Pronostics ouverts</p><p className="mt-2 text-sm text-ivory">Jusqu’au 11 décembre 2026 à 23 h 59</p></li>
+            <li className="rounded-xl border border-white/[0.07] bg-black/20 p-4"><p className="text-xs uppercase tracking-wider text-gold">Pronostics ouverts</p><p className="mt-2 text-sm text-ivory">Jusqu’au 12 décembre 2026 à 21 h</p></li>
             <li className="rounded-xl border border-white/[0.07] bg-black/20 p-4"><p className="text-xs uppercase tracking-wider text-gold">Pronostics fermés</p><p className="mt-2 text-sm text-ivory">À partir du 12 décembre à 00 h 00</p></li>
             <li className="rounded-xl border border-white/[0.07] bg-black/20 p-4"><p className="text-xs uppercase tracking-wider text-gold">En direct</p><p className="mt-2 text-sm text-ivory">12 décembre 2026 à 21 h 10</p></li>
             <li className="rounded-xl border border-white/[0.07] bg-black/20 p-4"><p className="text-xs uppercase tracking-wider text-gold">Terminée</p><p className="mt-2 text-sm text-ivory">13 décembre 2026 à 02 h 00</p></li>

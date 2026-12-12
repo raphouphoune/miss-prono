@@ -193,11 +193,11 @@ export function PredictionComposer({ editionSlug, candidates, prediction }: Pred
         <LockKeyhole size={16} className="mt-0.5 shrink-0 text-gold" />
         <p>
           {prediction.editionStatus === "upcoming"
-            ? "Ton brouillon peut être enregistré dès maintenant. Tu pourras modifier et confirmer ton pronostic jusqu’au 11 décembre 2026 à 23 h 59, heure de Paris."
+            ? "Ton brouillon peut être enregistré dès maintenant. Tu pourras modifier et confirmer ton pronostic jusqu’au 12 décembre 2026 à 21 h, heure de Paris."
             : prediction.editionStatus === "open"
-              ? "Ton pronostic et ton coup de cœur restent privés. Tu peux les modifier jusqu’au 11 décembre 2026 à 23 h 59, heure de Paris; ils seront verrouillés automatiquement ensuite."
+              ? "Ton pronostic et ton coup de cœur restent privés. Tu peux les modifier jusqu’au 12 décembre 2026 à 21 h, heure de Paris; ils seront verrouillés automatiquement ensuite."
               : prediction.editionStatus === "closed"
-                ? "Les pronostics sont fermés automatiquement depuis le 12 décembre à minuit. Tu peux consulter ton classement, mais les modifications ne sont plus possibles."
+                ? "Les pronostics sont fermés automatiquement depuis le 12 décembre à 21 h. Tu peux consulter ton classement, mais les modifications ne sont plus possibles."
                 : "Les données du pronostic ne sont pas disponibles. Vérifie que les migrations Supabase sont appliquées."}
         </p>
       </div>
@@ -306,7 +306,7 @@ export function PredictionComposer({ editionSlug, candidates, prediction }: Pred
               </div>
             ) : status === "submitted" ? (
               <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] p-4">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-3"><Check className="mt-0.5 shrink-0 text-emerald-300" size={18} /><div><p className="text-sm font-medium text-emerald-100">Pronostic confirmé</p><p className="mt-1 text-xs leading-5 text-white/45">{prediction.canSaveDraft ? "Il reste privé et tu peux encore modifier le classement jusqu’au 11 décembre à 23 h 59." : "Il reste privé jusqu’à la clôture. Les modifications sont maintenant verrouillées."}</p></div></div><button type="button" onClick={() => void save("submitted")} disabled={!canModify || !dirty || saving} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-[#17130c] disabled:cursor-not-allowed disabled:opacity-40"><Check size={15} />{saving ? "Enregistrement…" : "Enregistrer les modifications"}</button></div>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-3"><Check className="mt-0.5 shrink-0 text-emerald-300" size={18} /><div><p className="text-sm font-medium text-emerald-100">Pronostic confirmé</p><p className="mt-1 text-xs leading-5 text-white/45">{prediction.canSaveDraft ? "Il reste privé et tu peux encore modifier le classement jusqu’au 12 décembre à 21 h." : "Il reste privé jusqu’à la clôture. Les modifications sont maintenant verrouillées."}</p></div></div><button type="button" onClick={() => void save("submitted")} disabled={!canModify || !dirty || saving} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-[#17130c] disabled:cursor-not-allowed disabled:opacity-40"><Check size={15} />{saving ? "Enregistrement…" : "Enregistrer les modifications"}</button></div>
               </div>
             ) : (
               <div className="flex flex-col gap-2 sm:flex-row">
